@@ -46,7 +46,7 @@ WindowApp::WindowApp(std::string appName):
 {
 }
 ```
-Since GrapicsWindow is a pure virtual function, it also requires a few functions to be filled out. These functions are called
+GrapicsWindow has pure virtual functions that are required to be filled out. These functions are called
 by the update thread in GraphicsWindow
 ```C++
 virtual void Update(void);
