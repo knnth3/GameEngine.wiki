@@ -18,13 +18,8 @@ Extras
 The UWP version has not been updated in a while and may follow different rules than described here.
 *There is also a known memory leak with the current version and is not advised to build and run.*
 
-### Features that can be added to the user-definded Window Implementation:
-- Input
-- Graphics(required HWND)
-- Timer
-
-*GraphicsDevice should still be able to work if you pass the apps HWND to it. (later on I may add a separate function to allow
-a CoreWindow aswell)*
+### Replaceable Modules
+Each module in the WindowResource class can be replaced but will require more work to implement. Further knowledge of how this engine works is needed and source code is provided.
 
 ### Custom Data Structures
 #### include <Library.h>
