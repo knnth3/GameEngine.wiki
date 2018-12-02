@@ -16,7 +16,7 @@ Extras
 
 ### UWP Build
 The UWP version has not been updated in a while and may follow different rules than described here.
-There is also a known memory leak with the current version and is not advised to build and run.
+*There is also a known memory leak with the current version and is not advised to build and run.*
 
 ### Features that can be added to the user-definded Window Implementation:
 - Input
