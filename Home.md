@@ -1,6 +1,5 @@
 Engine is a Dll based graphics api based on the DirectX 11 interface.
 This means that this program can only run on Windows OS.
-- It is possible to create a renderer that does not use DirectX 11 although a new RenderBatch must be created (More info Below)
 
 Standard Build
 --------------
@@ -93,8 +92,29 @@ This contains all of the nessesary interfaces that the window creates.
 If the user would like to add other "Add-ons" to the WindowResources, there are functions provided to do so. Keep in mind that anything given to WindowResources becomes "Global" and needs to be thread safe to avoid any undefined behavior.
 *More info can be found by hovering over the WindowResources object (in VS) or looking up the specified header file.*
 
+### Input
+Input is obtained using the WindowResources:
+```C++
+EInput input = WindowResources::GetInput();
+EKeyboard keyboard = input->GetKeyboard();
+EMouse mouse = input->GetMouse();
+```
+To be able to get projected 3D mouse coordinates, you have to pass the camera to the mouse:
+``C++
+mouse->AttatchCamera(camera);
+``
+
+### Console
+The console refers to the in-game window where messages can be posted.
+```C++
+EConsole console = WindowResources::GetConsole();
+console->Log("My Message");
+```
+The console can be opened/closed using the ToggleConsole() function in the GraphicsWindow.
+
 ### Model
 Engine::Model is a container for the data of a 3D model. Models can be set with a MeshID given by Engine::MeshLoader.
+*By default, a cube will be loaded as a place holder*
 ```C++
 Engine::Model m_model;
 m_model.SetMesh(bodyID);
@@ -157,41 +177,6 @@ graphics->Draw(m_skybox);
 ETimer helps with issuing timed events. It keeps track of the elapsed time since the previous tick.
 
 
-UWP Build
----------
-
-It is possible to build as a UWP project although some modifications may need to be made.
-*WindowApp cannot be used if building as UWP*
-
-This means that WindowResources must be included in the self-implementation and needs to handle passed data accordingly 
-(releasing it's data before closing graphics down)
-### Features that can be added to the user-definded Window Implementation:
-- Input
-- Graphics(required HWND)
-- Timer
-
-*GraphicsDevice should still be able to work if you pass the apps HWND to it. (later on I may add a separate function to allow
-a CoreWindow aswell)*
-
-Customizations
-==============
-
-Custom GraphicsDevice
----------------------
-It is possible to create a custom GraphicsDevice and pass it in at run time if desired.
-*Keep in mind it may be better to also create a new suitable window class*.
-
-I will later on make the GraphicsDevice virtual and easily inheritable to then be able to implement a new renderer like opengl
-
-Any new Graphics renderer can be passed to the WindowResources static class and be used throught the app
-
-Custom Input
-------------
-Any new class impementations derived of InputDevice can be passed to the Input class AttatchKeyboard() function and will 
-be used instead of the default implementation
-
-Mouse input cannot yet be replaced but will be in the future.
-
 Usage
 =====
 
@@ -210,10 +195,6 @@ Graphics::Square s;
 ```C++
 Graphics::Model m;
 ```
-### Creating 3D models
-3D models can be created/loaded through the MeshLoader static class (reads in .bin files created by the Binary Model Converter in root).
-These objects pass a MeshID when loaded/Created that can be given to a Model using SetMesh() function.
-*By default, a cube will be loaded as a place holder*
 
 ### Drawing objects
 **Objects can _only_ be drawn in the Render() function!**
@@ -228,13 +209,30 @@ void WindowApp::Render(const std::shared_ptr<Graphics::GraphicsDevice>& graphics
 }
 ```
 Each drawable object has similar set functions to control the color, rotation, scale, position, etc.
-In addition, the camera can be attatched to any 3D model and will then follow it. (can be obtained through graphics->GetCamera())
+In addition, the camera can be attatched to any 3D model and will then follow it.
+```C++
+ECamera Camera = WindowResources::GetGraphics()->GetCamera();
+Camera->AttatchToModel(3DModel);
+```
 
-### Textures, currently disabled for 3D (working on new api)
+### Textures
+3D textures are currently disabled for 3D but vertex colors still work.
+
 Textures for 2D can be obtained through the BrushManager static class *include<BrushManager.h>*.
 Options are avaiable there to give an object colors, and textures. 
 The interface works like the MeshLoader in that the BrushManager gives an ID to access it's resources.
-The ID is given in a std::string that can be passed to a 2D object to be used.
+```C++
+int imageID = BrushManager::CreateNewImage("Assets/textures/MainMenu.png", error);
+
+Engine::Square imageCanvas;
+imageCanvas.SetBrush(imageID, BRUSH_TEXTURE_IMAGE);
+
+```
+images need to be deleted once done being used.
+```C++
+BrushManager::DeleteImage(imageID);
+```
+
 
 ### Multiple/Custom Shaders currently disabled (working on new api)
 Effects for 2D can be created using the Effects_2D virtual class *include <Effects_2D.h>*.
@@ -250,6 +248,21 @@ The settings are not changed with new string values passed
 
 Anything else
 -------------
+
+### UWP Build
+It is possible to build as a UWP project although some modifications may need to be made.
+*WindowApp cannot be used if building as UWP*
+
+This means that WindowResources must be included in the self-implementation and needs to handle passed data accordingly 
+(releasing it's data before closing graphics down)
+### Features that can be added to the user-definded Window Implementation:
+- Input
+- Graphics(required HWND)
+- Timer
+
+*GraphicsDevice should still be able to work if you pass the apps HWND to it. (later on I may add a separate function to allow
+a CoreWindow aswell)*
+
 ### Custom Data Structures
 #### include <Library.h>
 - Library is a template class that stores and handles objects creation and destruction using shared pointers.
