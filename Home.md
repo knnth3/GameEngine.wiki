@@ -94,29 +94,28 @@ If the user would like to add other "Add-ons" to the WindowResources, there are 
 *More info can be found by hovering over the WindowResources object (in VS) or looking up the specified header file.*
 
 ## Skybox
-
 Skybox is a setup struct that can be used to setup the sky-box image for the world.
 ```C++
-	Skybox sb;
-	sb.path = "Assets/textures/Default/cubemap.dds";
-	graphics->SetSkybox(sb);
+Skybox sb;
+sb.path = "Assets/textures/Default/cubemap.dds";
+graphics->SetSkybox(sb);
 ```
 
 To draw the skybox, you need to make a Model that has special properties. This part can be done in the constructor of the Graphics Window.
 ```C++
-   m_skybox.Scale(10000, 10000, 10000);
-   m_skybox.SetDrawStyle(DRAW_STYLE_CUBEMAP | DRAW_STYLE_CULL_FRONT);  
+m_skybox.Scale(10000, 10000, 10000);
+m_skybox.SetDrawStyle(DRAW_STYLE_CUBEMAP | DRAW_STYLE_CULL_FRONT);  
 ```
 
 During the Update() function, you must set the skybox position using the camera's position
 ```C++
-   ECamera camera = WindowResources::GetGraphics()->GetCamera();
-   m_skybox.SetPosition(camera->GetPosition());
+ECamera camera = WindowResources::GetGraphics()->GetCamera();
+m_skybox.SetPosition(camera->GetPosition());
 ```
 
 During the Render() function, you must draw the skybox.
 ```C++
-   graphics->Draw(m_skybox);
+graphics->Draw(m_skybox);
 ```
 
 
