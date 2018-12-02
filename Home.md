@@ -4,6 +4,16 @@ This means that this program can only run on Windows OS.
 
 Standard Build
 --------------
+To include in a project all that is required is Engine.dll and the include folder found in any of the example files.
+
+If you have build problems that relate to:
+error C7510: 'Callback': use of dependent template name must be prefixed with 'template'
+
+ensure that conformance mode is set to off:
+Configuration Properties > C/C++ > Language > Conformance mode = No
+
+Usage
+--------------
 To use with any project, you must include the Windows header file in the main function as well as use Microsoft's version of main.
 ```C++
 #ifndef WIN32_LEAN_AND_MEAN
@@ -46,11 +56,6 @@ int main(){
 	return val;
 }
 ```
-If you have build problems that relate to:
-error C7510: 'Callback': use of dependent template name must be prefixed with 'template'
-
-ensure that conformance mode is set to off:
-Configuration Properties > C/C++ > Language > Conformance mode = No
 
 GraphicsWindow has a few public functions
 - The Initialize() function returns true on success
@@ -74,6 +79,8 @@ virtual void Resume(void);
 virtual void Suspend(void);
  ```
 
+Additional Useful Classes
+--------------
 ### WindowResources
 When using the GraphicsWindow, you also gain access to the WindowResources static class.
 This contains all of the nessesary interfaces that the window creates.
@@ -85,6 +92,33 @@ This contains all of the nessesary interfaces that the window creates.
 
 If the user would like to add other "Add-ons" to the WindowResources, there are functions provided to do so. Keep in mind that anything given to WindowResources becomes "Global" and needs to be thread safe to avoid any undefined behavior.
 *More info can be found by hovering over the WindowResources object (in VS) or looking up the specified header file.*
+
+## Skybox
+
+Skybox is a setup struct that can be used to setup the sky-box image for the world.
+```C++
+	Skybox sb;
+	sb.path = "Assets/textures/Default/cubemap.dds";
+	graphics->SetSkybox(sb);
+```
+
+To draw the skybox, you need to make a Model that has special properties. This part can be done in the constructor of the Graphics Window.
+```C++
+   m_skybox.Scale(10000, 10000, 10000);
+   m_skybox.SetDrawStyle(DRAW_STYLE_CUBEMAP | DRAW_STYLE_CULL_FRONT);  
+```
+
+During the Update() function, you must set the skybox position using the camera's position
+```C++
+   ECamera camera = WindowResources::GetGraphics()->GetCamera();
+   m_skybox.SetPosition(camera->GetPosition());
+```
+
+During the Render() function, you must draw the skybox.
+```C++
+   graphics->Draw(m_skybox);
+```
+
 
 UWP Build
 ---------
