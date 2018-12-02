@@ -15,11 +15,9 @@ Extras
 -------------
 
 ### UWP Build
-It is possible to build as a UWP project although some modifications may need to be made.
-*WindowApp cannot be used if building as UWP*
+The UWP version has not been updated in a while and may follow different rules than described here.
+There is also a known memory leak with the current version and is not advised to build and run.
 
-This means that WindowResources must be included in the self-implementation and needs to handle passed data accordingly 
-(releasing it's data before closing graphics down)
 ### Features that can be added to the user-definded Window Implementation:
 - Input
 - Graphics(required HWND)
