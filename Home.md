@@ -4,6 +4,19 @@ This means that this program can only run on Windows OS.
 
 Standard Build
 --------------
+To use with any project, you must include the Windows header file in the main function as well as use Microsoft's version of main.
+```C++
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+
+#include <Windows.h>
+
+int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow)
+{
+    return 0;
+}
+```
 
 In the main function, a GraphicsWindow is created. Because GraphicsWindow is pure virtual funtion,
 it must be inherited.
@@ -18,7 +31,7 @@ public:
 
 private:
 	virtual void Update()override;
-	virtual void Render(const std::shared_ptr<Graphics::GraphicsDevice>& graphics)override;
+	virtual void Render(const Graphics::EGraphics& graphics)override;
 	virtual void Resume()override;
 	virtual void Suspend()override;
 };
@@ -33,6 +46,12 @@ int main(){
 	return val;
 }
 ```
+If you have build problems that relate to:
+error C7510: 'Callback': use of dependent template name must be prefixed with 'template'
+
+ensure that conformance mode is set to off:
+Configuration Properties > C/C++ > Language > Conformance mode = No
+
 GraphicsWindow has a few public functions
 - The Initialize() function returns true on success
 - The Run() function returns when the window closes.
