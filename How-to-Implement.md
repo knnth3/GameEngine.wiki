@@ -8,12 +8,14 @@ To use with any project, you must include the Windows header file in the main fu
 
 int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_ HINSTANCE hPrevInstance, _In_ LPSTR lpCmdLine, _In_ int nCmdShow)
 {
-	WindowApp window("My Application");
-	if (window.Initialize())
-	{
-		val = window.Run();
-	}
-	return 0;
+    int exitCode = 0;
+    WindowApp window("My Application");
+    if (window.Initialize())
+    {
+    	exitCode = window.Run();
+    }
+
+    return exitCode;
 }
 ```
 
