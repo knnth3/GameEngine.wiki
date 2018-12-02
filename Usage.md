@@ -1,5 +1,3 @@
-Usage
---------------
 To use with any project, you must include the Windows header file in the main function as well as use Microsoft's version of main.
 ```C++
 #ifndef WIN32_LEAN_AND_MEAN
