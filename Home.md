@@ -69,7 +69,7 @@ GrapicsWindow has pure virtual functions that are required to be filled out. The
 by the update thread in GraphicsWindow
 ```C++
 virtual void Update(void);
-virtual void Render(const std::shared_ptr<Graphics::GraphicsDevice>& graphics);
+virtual void Render(const Graphics::EGraphics& graphics);
 virtual void Resume(void);
 virtual void Suspend(void);
  ```
