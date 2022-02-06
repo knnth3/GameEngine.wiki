@@ -22,10 +22,10 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_ HINSTANCE hPrevInstance, _In
 GraphicsWindow(WindowApp) has a few public functions
 - The Initialize() function returns true on success
 - The Run() function returns when the window closes.
-*(The return value currently depends on the postclose function for windows)*
+*(The return value currently depends on the postclose function for Windows)*
 
-In the main function, a GraphicsWindow is created. Because GraphicsWindow is pure virtual funtion,
-it must be inherited.
+In the example above, a GraphicsWindow named "WindowApp" was created. GraphicsWindow is an abstract class, so
+it must be inherited. Below is the source code for "WindowApp".
 
 ```C++
 #include <Engine\GraphicsWindow.h>
