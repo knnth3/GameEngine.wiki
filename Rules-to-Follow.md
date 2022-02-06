@@ -35,7 +35,7 @@ Camera->AttatchToModel(3DModel);
 ```
 
 ### Textures
-3D textures are currently disabled for 3D but vertex colors still work.
+Unfortunately 3D model textures are currently disabled, but vertex colors still work.
 
 Textures for 2D can be obtained through the BrushManager static class *include<BrushManager.h>*.
 Options are avaiable there to give an object colors, and textures. 
