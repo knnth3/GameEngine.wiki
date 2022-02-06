@@ -47,7 +47,7 @@ Engine::Square imageCanvas;
 imageCanvas.SetBrush(imageID, BRUSH_TEXTURE_IMAGE);
 
 ```
-images need to be deleted once done being used.
+Remember to clean up unused images!
 ```C++
 BrushManager::DeleteImage(imageID);
 ```
